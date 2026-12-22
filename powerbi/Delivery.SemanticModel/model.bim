@@ -1,0 +1,111 @@
+{
+  "name": "Delivery",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Regions",
+        "columns": [
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Volume",
+            "dataType": "int64",
+            "sourceColumn": "Volume",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Delayed",
+            "dataType": "int64",
+            "sourceColumn": "Delayed",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Regions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [#\"State\" = text, #\"Volume\" = number, #\"Delayed\" = number],{{\"AL\", 393, 83}, {\"MA\", 704, 125}, {\"SE\", 333, 51}, {\"PI\", 469, 66}, {\"CE\", 1259, 176}, {\"RR\", 40, 5}, {\"RJ\", 12210, 1492}, {\"BA\", 3210, 391}, {\"PA\", 936, 104}, {\"ES\", 1968, 213}, {\"PB\", 509, 53}, {\"TO\", 270, 27}, {\"MS\", 696, 68}, {\"PE\", 1573, 153}, {\"RN\", 467, 44}, {\"SC\", 3492, 291}, {\"GO\", 1921, 126}, {\"RS\", 5260, 325}, {\"MT\", 871, 53}, {\"DF\", 2041, 118}, {\"MG\", 11186, 517}, {\"SP\", 39902, 1813}, {\"PR\", 4842, 199}, {\"AC\", 77, 3}, {\"AP\", 67, 2}, {\"RO\", 242, 7}, {\"AM\", 144, 4}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Order count",
+            "expression": "SUM(Regions[Volume])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late orders",
+            "expression": "SUM(Regions[Delayed])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late share",
+            "expression": "DIVIDE(SUM(Regions[Delayed]),SUM(Regions[Volume]))",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "Periods",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Volume",
+            "dataType": "int64",
+            "sourceColumn": "Volume",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Delayed",
+            "dataType": "int64",
+            "sourceColumn": "Delayed",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Periods",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [#\"Month\" = text, #\"Volume\" = number, #\"Delayed\" = number],{{\"2016-09\", 1, 1}, {\"2016-10\", 261, 2}, {\"2016-12\", 1, 0}, {\"2017-01\", 714, 21}, {\"2017-02\", 1636, 46}, {\"2017-03\", 2552, 118}, {\"2017-04\", 2254, 148}, {\"2017-05\", 3532, 108}, {\"2017-06\", 3140, 94}, {\"2017-07\", 3814, 107}, {\"2017-08\", 4195, 121}, {\"2017-09\", 4156, 181}, {\"2017-10\", 4441, 184}, {\"2017-11\", 7149, 874}, {\"2017-12\", 5669, 444}, {\"2018-01\", 6990, 397}, {\"2018-02\", 6501, 889}, {\"2018-03\", 7081, 1360}, {\"2018-04\", 6250, 301}, {\"2018-05\", 6872, 450}, {\"2018-06\", 5999, 70}, {\"2018-07\", 5485, 188}, {\"2018-08\", 6389, 405}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Order count",
+            "expression": "SUM(Periods[Volume])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late orders",
+            "expression": "SUM(Periods[Delayed])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late share",
+            "expression": "DIVIDE(SUM(Periods[Delayed]),SUM(Periods[Volume]))",
+            "formatString": "0.0%"
+          }
+        ]
+      }
+    ]
+  }
+}
