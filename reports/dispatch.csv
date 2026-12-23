@@ -1,0 +1,3 @@
+model,orders,already_shipped,slots,original_found,shipped_in_original,late_shipped_in_original,reviews,found
+Logistic regression,11874,2231,1213,95,240,18,1211,90
+Shortest promise,11874,2231,1213,162,349,20,1211,187
